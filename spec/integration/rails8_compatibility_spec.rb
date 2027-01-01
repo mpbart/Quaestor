@@ -5,7 +5,8 @@ require 'stringio'
 
 RSpec.describe 'Rails 8 compatibility' do
   it 'boots with the intended framework and Ruby versions' do
-    expect(Rails.version).to eq('8.1.3.1')
+    expect(Rails.version.split('.').first).to eq('8')
+    expect(Rails.version).to eq(Bundler.locked_gems.specs.find { |spec| spec.name == 'rails' }.version.to_s)
     expect(RUBY_VERSION).to eq('3.4.10')
   end
 
